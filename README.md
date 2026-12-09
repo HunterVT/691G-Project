@@ -41,8 +41,8 @@ Preliminary results can be found in `data_processing.ipynb`.
 Execution time is measured internally using the C++ `chrono` library with `steady_clock` and is reported in milliseconds.
 Peak memory usage is measured using GNU time. To reproduce benchmarks, use the following: 
 ```
-/usr/bin/time -v ./691G_Project ../data/hg38_chr12.txt float
-/usr/bin/time -v ./691G_Project ../data/hg38_chr12.txt double
-/usr/bin/time -v ./691G_Project ../data/hg38_chr12.txt long_double
+/usr/bin/time -v ./cpg_viterbi ../data/hg38_chr12.txt float
+/usr/bin/time -v ./cpg_viterbi ../data/hg38_chr12.txt double
+/usr/bin/time -v ./cpg_viterbi ../data/hg38_chr12.txt long_double
 ```
 The peak memory is reported as the `Maximum Resident Set Set Size (kbytes)` in the terminal output. 
