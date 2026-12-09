@@ -150,4 +150,49 @@ static bool validate_hmm(const HMM<T>& hmm) {
     return true;
 }
 
+template <typename T>
+static HMM<T> convert_to_log(const HMM<T>& hmm) {
+    HMM<T> hmm_log{};
+
+    // Need to convert probabilities to log space
+    // Convert initial state to log space
+    for (int i = 0; i < 8; ++i) {
+        if (hmm.initial_state_probabilities[i] == 0) {
+            hmm_log.initial_state_probabilities[i] = -std::numeric_limits<T>::infinity();
+        }
+        else {
+            const T log_prob = std::log(hmm.initial_state_probabilities[i]);
+            hmm_log.initial_state_probabilities[i] = log_prob;
+        }
+    }
+
+    // Convert transmission matrix to log space
+    for (int i = 0; i < 8; ++i) {
+        for (int j = 0; j < 8; ++j) {
+            if (hmm.transition_matrix[i][j] == 0) {
+                hmm_log.transition_matrix[i][j] = -std::numeric_limits<T>::infinity();
+            }
+            else {
+                const T log_prob = std::log(hmm.transition_matrix[i][j]);
+                hmm_log.transition_matrix[i][j] = log_prob;
+            }
+        }
+    }
+
+    // Convert emission matrix to log space
+    for (int i = 0; i < 8; ++i) {
+        for (int j = 0; j < 4; ++j) {
+            if (hmm.emission_matrix[i][j] == 0) {
+                hmm_log.emission_matrix[i][j] = -std::numeric_limits<T>::infinity();
+            }
+            else {
+                const T log_prob = std::log(hmm.emission_matrix[i][j]);
+                hmm_log.emission_matrix[i][j] = log_prob;
+            }
+        }
+    }
+
+    return hmm_log;
+}
+
 #endif //INC_691G_PROJECT_HMM_H

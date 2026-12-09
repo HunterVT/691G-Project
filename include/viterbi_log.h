@@ -1,0 +1,120 @@
+#ifndef INC_691G_PROJECT_VITERBI_LOG_H
+#define INC_691G_PROJECT_VITERBI_LOG_H
+
+#include <algorithm>
+#include <vector>
+#include <array>
+#include <string>
+#include <cmath>
+#include <iostream>
+#include <limits>
+
+#include "hmm.h"
+#include "utility.h"
+#include "viterbi_general.h"
+
+template <typename T>
+static ViterbiResult<T> viterbi_log(
+    const HMM<T>& hmm_log,
+    const std::string& sequence
+) {
+    ViterbiResult<T> result{};
+    result.final_score = -std::numeric_limits<T>::infinity();
+
+    // Initialization
+    std::vector<std::array<T, 8>> viterbi_matrix(sequence.size());
+    std::array<int, 8> initial_row{};
+    initial_row.fill(-1);
+    std::vector<std::array<int, 8>> traceback_matrix(sequence.size(), initial_row);
+    if (sequence.empty()) {
+        return result;
+    }
+    const int first_nucleotide_idx = nucleotide_to_idx(sequence[0]);
+    if (first_nucleotide_idx == -1) {
+        return result;
+    }
+    for (int j = 0; j < 8; ++j) {
+        viterbi_matrix[0][j] = hmm_log.initial_state_probabilities[j] + hmm_log.emission_matrix[j][first_nucleotide_idx];
+    }
+
+    // Recursion
+    for (std::size_t t = 1; t < sequence.size(); ++t) {
+        const int curr_nucleotide_idx = nucleotide_to_idx(sequence[t]);
+        if (curr_nucleotide_idx == -1) {
+            return result;
+        }
+        for (int j = 0; j < 8; ++j) {
+
+            T max_score = -std::numeric_limits<T>::infinity();
+            int best_predecessor = -1;
+
+            for (int i = 0; i < 8; ++i) {
+                const T previous_score = viterbi_matrix[t-1][i];
+                const T transition_probability = hmm_log.transition_matrix[i][j];
+                const T candidate_score = previous_score + transition_probability;
+
+                if (candidate_score > max_score) {
+                    max_score = candidate_score;
+                    best_predecessor = i;
+                }
+            }
+            viterbi_matrix[t][j] = hmm_log.emission_matrix[j][curr_nucleotide_idx] + max_score;
+
+            if (std::isfinite(viterbi_matrix[t][j])) {
+                traceback_matrix[t][j] = best_predecessor;
+            }
+        }
+        const T row_max = *std::max_element(
+viterbi_matrix[t].begin(),
+viterbi_matrix[t].end()
+);
+        if (!std::isfinite(row_max)) {
+            if (!result.underflow_observations.first_all_zero_position.has_value()) {
+                result.underflow_observations.first_all_zero_position = t;
+            }
+        }
+    }
+    // Termination
+    for (int j = 0; j < 8; ++j) {
+        const T candidate_score = viterbi_matrix.back()[j];
+
+        if (candidate_score > result.final_score) {
+            // Update final maximum score
+            result.final_score = candidate_score;
+            // Update final state.
+            result.final_state = j;
+        }
+    }
+
+    if (result.final_state < 0 || result.final_state > 7 || !std::isfinite(result.final_score)) {
+        std::cerr << "No valid final state found. ";
+        return result;
+    }
+
+    // Traceback
+    result.optimal_path.resize(sequence.size(), -1);
+    result.optimal_path.back() = result.final_state;
+    for (std::size_t t = sequence.size() - 1; t > 0; --t) {
+        // Obtain the optimal state at position t.
+        const int optimal_state = result.optimal_path[t];
+
+        // Look up its predecessor in traceback_matrix.
+        int predecessor = traceback_matrix[t][optimal_state];
+
+        if (predecessor < 0 || predecessor > 7) {
+            result.optimal_path.clear();
+            return result;
+        }
+
+        // Store the predecessor at position t - 1
+        // in optimal_path.
+        result.optimal_path[t-1] = predecessor;
+
+    }
+    result.success = true;
+    return result;
+}
+
+
+
+#endif //INC_691G_PROJECT_VITERBI_LOG_H

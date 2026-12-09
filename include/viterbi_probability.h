@@ -14,7 +14,7 @@
 
 template <typename T>
 static ViterbiResult<T> viterbi(
-    const HMM<T>& hmm,
+    const HMM<T>& hmm_log,
     const std::string& sequence
 ) {
     ViterbiResult<T> result{};
@@ -32,7 +32,7 @@ static ViterbiResult<T> viterbi(
         return result;
     }
     for (int j = 0; j < 8; ++j) {
-        viterbi_matrix[0][j] = hmm.initial_state_probabilities[j] * hmm.emission_matrix[j][first_nucleotide_idx];
+        viterbi_matrix[0][j] = hmm_log.initial_state_probabilities[j] * hmm_log.emission_matrix[j][first_nucleotide_idx];
     }
 
     // Recursion
@@ -48,11 +48,11 @@ static ViterbiResult<T> viterbi(
 
             for (int i = 0; i < 8; ++i) {
                 const T previous_score = viterbi_matrix[t-1][i];
-                const T transition_probability = hmm.transition_matrix[i][j];
+                const T transition_probability = hmm_log.transition_matrix[i][j];
                 const T candidate_score = previous_score * transition_probability;
 
                 // Check for underflow
-                if (hmm.emission_matrix[j][curr_nucleotide_idx] > 0) {
+                if (hmm_log.emission_matrix[j][curr_nucleotide_idx] > 0) {
 
                     // First check for and detect subnormal candidate scores
                     if (std::fpclassify(candidate_score) == FP_SUBNORMAL) {
@@ -79,7 +79,7 @@ static ViterbiResult<T> viterbi(
                     best_predecessor = i;
                 }
             }
-            viterbi_matrix[t][j] = hmm.emission_matrix[j][curr_nucleotide_idx] * max_score;
+            viterbi_matrix[t][j] = hmm_log.emission_matrix[j][curr_nucleotide_idx] * max_score;
 
             if (viterbi_matrix[t][j] > 0) {
                 traceback_matrix[t][j] = best_predecessor;
