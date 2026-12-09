@@ -9,4 +9,5 @@ add_executable(cpg_viterbi
         include/viterbi_general.h
         include/utility.h
         include/viterbi_probability.h
-        include/viterbi_log.h)
+        include/viterbi_log.h
+        include/viterbi_scaled.h)

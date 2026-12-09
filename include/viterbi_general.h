@@ -32,6 +32,9 @@ struct ViterbiResult {
     // Whether decoding was successful
     bool success = false;
 
+    std::size_t scaling_count = 0;
+    long double reconstructed_log_probability = 0.0L;
+
     ObserveUnderflow underflow_observations;
 };
 

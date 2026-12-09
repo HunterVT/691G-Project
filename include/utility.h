@@ -11,8 +11,7 @@
 
 #include "viterbi_general.h"
 
-static std::string read_sequence(const std::string& filepath) {
-
+static std::string read_sequence(const std::string &filepath) {
     // Open the file
     std::ifstream file(filepath);
     // Verify that the file opened successfully
@@ -32,7 +31,7 @@ static std::string read_sequence(const std::string& filepath) {
     return sequence;
 }
 
-static int nucleotide_to_idx (const char nucleotide) {
+static int nucleotide_to_idx(const char nucleotide) {
     switch (nucleotide) {
         case 'A':
             return 0;
@@ -48,11 +47,11 @@ static int nucleotide_to_idx (const char nucleotide) {
 }
 
 // Helper function to print Viterbi run results
-template <typename T>
+template<typename T>
 static void print_viterbi_results(
-    const std::string& sequence,
-    const ViterbiResult<T>& result,
-    const std::string& algorithm,
+    const std::string &sequence,
+    const ViterbiResult<T> &result,
+    const std::string &algorithm,
     bool print_full_results = false
 ) {
     if (!result.success) {
@@ -68,28 +67,28 @@ static void print_viterbi_results(
     if (print_full_results == true) {
         // Print observed sequence.
         std::cout << "Observed sequence: ";
-        for (const char nucleotide : sequence) {
+        for (const char nucleotide: sequence) {
             std::cout << nucleotide << "  ";
         }
         std::cout << '\n';
 
         // Print optimal hidden state sequence.
         std::cout << "Optimal path:      ";
-        for (const int state : result.optimal_path) {
+        for (const int state: result.optimal_path) {
             const int nucleotide_idx = state % 4;
             const int region_idx = state / 4;
 
             std::cout << nucleotides[nucleotide_idx]
-                      << (region_idx == 0 ? '+' : '-')
-                      << ' ';
+                    << (region_idx == 0 ? '+' : '-')
+                    << ' ';
         }
         std::cout << '\n';
 
         // Print predicted CpG island membership
         std::cout << "Island membership: ";
-        for (const int state : result.optimal_path) {
+        for (const int state: result.optimal_path) {
             std::cout << (state / 4 == 0 ? '+' : '-')
-                      << "  ";
+                    << "  ";
         }
         std::cout << '\n';
     }
@@ -97,30 +96,40 @@ static void print_viterbi_results(
     if (algorithm == "probability") {
         // Print probability of the optimal path
         std::cout << "Final probability: "
-                  << std::scientific
-                  << result.final_score << '\n';
+                << std::scientific
+                << result.final_score << '\n';
     }
 
     if (algorithm == "log") {
         std::cout << "Final log-probability: "
-          << std::scientific
-          << result.final_score << '\n';
+                << std::scientific
+                << result.final_score << '\n';
     }
 
+    if (algorithm == "scaled") {
+        std::cout << "Final Scaled Score: "
+                << std::scientific
+                << result.final_score << '\n';
+
+        std::cout << "Reconstructed Log-Probability: "
+                << std::scientific
+                << std::setprecision(std::numeric_limits<long double>::max_digits10)
+                << result.reconstructed_log_probability << '\n';
+        std::cout << "Scaling count: "
+                << result.scaling_count << '\n';
+    }
 }
 
 // Helper function to print underflow occurrences
 static void print_underflow_report(
-    const ObserveUnderflow& observations,
-    const std::string& algorithm
+    const ObserveUnderflow &observations,
+    const std::string &algorithm
 ) {
-
-    if (algorithm == "probability") {
+    if (algorithm == "probability" || algorithm == "scaled") {
         std::cout << "First subnormal position: ";
         if (observations.first_subnormal_position.has_value()) {
             std::cout << observations.first_subnormal_position.value();
-        }
-        else {
+        } else {
             std::cout << "None";
         }
         std::cout << '\n';
@@ -128,22 +137,20 @@ static void print_underflow_report(
         std::cout << "First underflow position: ";
         if (observations.first_underflow_position.has_value()) {
             std::cout << observations.first_underflow_position.value();
-        }
-        else {
+        } else {
             std::cout << "None";
         }
         std::cout << '\n';
 
         std::cout << "Subnormal count: "
-          << observations.subnormal_count << '\n';
+                << observations.subnormal_count << '\n';
 
         std::cout << "Underflow count: "
-                  << observations.underflow_count << '\n';
+                << observations.underflow_count << '\n';
         std::cout << "First all-zero position: ";
         if (observations.first_all_zero_position.has_value()) {
             std::cout << observations.first_all_zero_position.value();
-        }
-        else {
+        } else {
             std::cout << "None";
         }
         std::cout << '\n';
@@ -153,14 +160,11 @@ static void print_underflow_report(
         std::cout << "First unreachable row position: ";
         if (observations.first_all_zero_position.has_value()) {
             std::cout << observations.first_all_zero_position.value();
-        }
-        else {
+        } else {
             std::cout << "None";
         }
         std::cout << '\n';
     }
-
-
 }
 
 
