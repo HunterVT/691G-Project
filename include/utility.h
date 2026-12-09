@@ -1,6 +1,16 @@
 #ifndef INC_691G_PROJECT_UTILITY_H
 #define INC_691G_PROJECT_UTILITY_H
 
+#include <string>
+#include <fstream>
+#include <stdexcept>
+#include <iostream>
+#include <iomanip>
+#include <limits>
+#include <array>
+
+#include "viterbi_general.h"
+
 static std::string read_sequence(const std::string& filepath) {
 
     // Open the file

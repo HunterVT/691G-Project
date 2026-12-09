@@ -4,15 +4,9 @@
 
 #include <iostream>
 #include <vector>
-#include <array>
-#include <cmath>
 #include <iomanip>
 #include <string>
-#include <limits>
-#include <optional>
-#include <algorithm>
 #include<fstream>
-#include <stdexcept>
 #include <chrono>
 
 #include "include/hmm.h"
@@ -105,6 +99,6 @@ int main(int argc, char* argv[]) {
         print_underflow_report(result_long_double.underflow_observations);
         std::cout << "Duration: " + std::to_string(long_double_duration_ms.count()) + "ms" << std::endl;
     }
-    
+
     return 0;
 }

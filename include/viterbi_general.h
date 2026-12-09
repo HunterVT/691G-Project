@@ -1,6 +1,9 @@
 #ifndef INC_691G_PROJECT_VITERBI_GENERAL_H
 #define INC_691G_PROJECT_VITERBI_GENERAL_H
 
+#include <optional>
+#include <vector>
+
 struct ObserveUnderflow {
     // First position containing a subnormal candidate score
     std::optional<std::size_t> first_subnormal_position{};

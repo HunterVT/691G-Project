@@ -3,6 +3,10 @@
 
 #include <algorithm>
 #include <vector>
+#include <array>
+#include <string>
+#include <cmath>
+#include <iostream>
 
 #include "hmm.h"
 #include "utility.h"
