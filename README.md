@@ -20,9 +20,9 @@ make
 ```
 ## Implementation and Usage
 
-The executable is called `691G_Project`, and invoking it from the command-line
+The executable is called `cpg_viterbi`, and invoking it from the command-line
 without any argument will display usage information. 
-Use `./691G_Project <path_to_sequence> <data_type>`
+Use `./cpg_viterbi <path_to_sequence> <data_type>`
 The available `data_types` are `float`, `double`, and `long_double`.
 
 Note that the `<path_to_sequence>` argument will only take a `.txt` file, and the input sequence

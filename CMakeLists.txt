@@ -3,5 +3,9 @@ project(691G_Project)
 
 set(CMAKE_CXX_STANDARD 17)
 
-add_executable(691G_Project
-        main.cpp)
+add_executable(cpg_viterbi
+        main.cpp
+        include/hmm.h
+        include/viterbi_general.h
+        include/utility.h
+        include/viterbi_probability.h)

@@ -1,0 +1,127 @@
+#ifndef INC_691G_PROJECT_UTILITY_H
+#define INC_691G_PROJECT_UTILITY_H
+
+static std::string read_sequence(const std::string& filepath) {
+
+    // Open the file
+    std::ifstream file(filepath);
+    // Verify that the file opened successfully
+    if (!file.is_open()) {
+        throw std::runtime_error("Could not open file");
+    }
+
+    std::string sequence;
+
+    // Read the nucleotide sequence
+    // Reading nucleotide failed
+    if (!std::getline(file, sequence) || sequence.empty()) {
+        throw std::runtime_error("Could not read nucleotide");
+    }
+
+    // Return the sequence
+    return sequence;
+}
+
+static int nucleotide_to_idx (const char nucleotide) {
+    switch (nucleotide) {
+        case 'A':
+            return 0;
+        case 'C':
+            return 1;
+        case 'G':
+            return 2;
+        case 'T':
+            return 3;
+        default:
+            return -1;
+    }
+}
+
+// Helper function to print Viterbi run results
+template <typename T>
+static void print_viterbi_results(
+    const std::string& sequence,
+    const ViterbiResult<T>& result
+) {
+    if (!result.success) {
+        std::cout << "Decoding unsuccessful.\n";
+        return;
+    }
+    std::setprecision(std::numeric_limits<T>::max_digits10);
+    constexpr std::array<char, 4> nucleotides = {
+        'A', 'C', 'G', 'T'
+    };
+
+    // Print observed sequence.
+    std::cout << "Observed sequence: ";
+    for (const char nucleotide : sequence) {
+        std::cout << nucleotide << "  ";
+    }
+    std::cout << '\n';
+
+    // Print optimal hidden state sequence.
+    std::cout << "Optimal path:      ";
+    for (const int state : result.optimal_path) {
+        const int nucleotide_idx = state % 4;
+        const int region_idx = state / 4;
+
+        std::cout << nucleotides[nucleotide_idx]
+                  << (region_idx == 0 ? '+' : '-')
+                  << ' ';
+    }
+    std::cout << '\n';
+
+    // Print predicted CpG island membership
+    std::cout << "Island membership: ";
+    for (const int state : result.optimal_path) {
+        std::cout << (state / 4 == 0 ? '+' : '-')
+                  << "  ";
+    }
+    std::cout << '\n';
+
+    // Print probability of the optimal path
+    std::cout << "Final probability: "
+              << std::scientific
+              << result.final_score << '\n';
+}
+
+// Helper function to print underflow occurrences
+static void print_underflow_report(
+    const ObserveUnderflow& observations
+) {
+    std::cout << "First subnormal position: ";
+    if (observations.first_subnormal_position.has_value()) {
+        std::cout << observations.first_subnormal_position.value();
+    }
+    else {
+        std::cout << "None";
+    }
+    std::cout << '\n';
+
+    std::cout << "First underflow position: ";
+    if (observations.first_underflow_position.has_value()) {
+        std::cout << observations.first_underflow_position.value();
+    }
+    else {
+        std::cout << "None";
+    }
+    std::cout << '\n';
+
+    std::cout << "First all-zero position: ";
+    if (observations.first_all_zero_position.has_value()) {
+        std::cout << observations.first_all_zero_position.value();
+    }
+    else {
+        std::cout << "None";
+    }
+    std::cout << '\n';
+
+    std::cout << "Subnormal count: "
+              << observations.subnormal_count << '\n';
+
+    std::cout << "Underflow count: "
+              << observations.underflow_count << '\n';
+}
+
+
+#endif //INC_691G_PROJECT_UTILITY_H
