@@ -10,4 +10,8 @@ add_executable(cpg_viterbi
         include/utility.h
         include/viterbi_probability.h
         include/viterbi_log.h
-        include/viterbi_scaled.h)
+        include/viterbi_scaled.h
+        include/viterbi_rolling_row.h
+        include/execution.h
+        include/viterbi_recurrence.h
+        include/viterbi_checkpoint.h)

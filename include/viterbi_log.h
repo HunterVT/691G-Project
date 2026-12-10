@@ -74,6 +74,7 @@ viterbi_matrix[t].end()
             }
         }
     }
+
     // Termination
     for (int j = 0; j < 8; ++j) {
         const T candidate_score = viterbi_matrix.back()[j];
