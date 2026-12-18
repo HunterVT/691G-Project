@@ -129,7 +129,6 @@ static void print_viterbi_results(
     }
 }
 
-// Helper function to print underflow occurrences
 /**
  * Helper function to print underflow occurrences
  *
