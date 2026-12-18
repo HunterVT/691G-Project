@@ -12,7 +12,7 @@
 /**
  * Constructs a empirical HMM using UCSC annotations
  *
- * @param filepath path to empirical annotations
+ * @param filepath path to empirical parameters estimated
  */
 template <typename T>
 static HMM<T> construct_empirical_hmm(
