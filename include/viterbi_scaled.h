@@ -12,7 +12,15 @@
 #include "hmm.h"
 #include "utility.h"
 #include "viterbi_general.h"
-
+/**
+ * Implementation of Viterbi's algorithm using JIT scaling
+ *
+ * @param hmm reference to the hmm being used
+ * @param sequence nucleotide sequence to decode
+ *
+ * @return ViterbiResult<T> contains final maximum score, underflow metrics, optimal path, decoding success
+ *
+ */
 template <typename T>
 static ViterbiResult<T> viterbi_scaled(
     const HMM<T>& hmm,
@@ -22,7 +30,7 @@ static ViterbiResult<T> viterbi_scaled(
 
     // New scaling factors - when we need to scale to avoid underflow, we do
     // We use the square root of the numeric limit for our type,
-    // since we use it below when checking for subnormal, and for 0< x < 1, sqrt(x) > x
+    // since we use it below when checking for subnormal, and for 0 < x < 1, sqrt(x) > x
     const T scaling_threshold = std::sqrt(std::numeric_limits<T>::min());
 
     // Log scale, used when recalculating final probability
@@ -58,6 +66,7 @@ static ViterbiResult<T> viterbi_scaled(
             T max_score = 0.0;
             int best_predecessor = -1;
 
+            // Calculate viterbi row
             for (int i = 0; i < 8; ++i) {
                 const T previous_score = viterbi_matrix[t-1][i];
                 const T transition_probability = hmm.transition_matrix[i][j];
@@ -85,31 +94,37 @@ static ViterbiResult<T> viterbi_scaled(
                         }
                     }
                 }
-
+                // Update candidate score
                 if (candidate_score > max_score) {
                     max_score = candidate_score;
                     best_predecessor = i;
                 }
             }
+            // Store best candidate score
             viterbi_matrix[t][j] = hmm.emission_matrix[j][curr_nucleotide_idx] * max_score;
 
+            // Store predecessor for traceback
             if (viterbi_matrix[t][j] > 0) {
                 traceback_matrix[t][j] = best_predecessor;
             }
         }
+        // Take max element from row
         const T row_max = *std::max_element(
-viterbi_matrix[t].begin(),
-viterbi_matrix[t].end()
-);
+            viterbi_matrix[t].begin(),
+            viterbi_matrix[t].end());
+        // Check for underflow
         if (row_max == 0) {
             if (!result.underflow_observations.first_all_zero_position.has_value()) {
                 result.underflow_observations.first_all_zero_position = t;
             }
         }
+        // Check if row_max is less than the scaling threshold defined above
         else if (row_max < scaling_threshold) {
             for (int j = 0; j < 8; ++j) {
+                // Divide every entry in the row by the row max to scale
                 viterbi_matrix[t][j] = viterbi_matrix[t][j] / row_max;
             }
+            // Accumulate scaling factors
             accumulated_log_scale += std::log(static_cast<long double>(row_max));
             scaling_count++;
         }
