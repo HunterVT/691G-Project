@@ -70,8 +70,6 @@ More specifically: `python3 preprocess_fasta.py <path_to_input_fasta> <path_to_o
 ### Synthetic Sequences
 Running the script below will generate sequences of length 1,000, 10,000, 100,000, 1,000,000, and 10,000,000 base pairs using 
 random state 691. Create a Python environment if you have not already, and install dependencies: 
-python3 -m venv .venv
-source .venv/bin/activate
 ```
 python3 -m venv .venv
 source .venv/bin/activate
