@@ -160,7 +160,7 @@ Decoding status is present in each log file.
 ## Analysis
 Run the notebooks in order in the `scripts/` directory:
 - `compare_empirical_predictions.ipynb`: compares BED predictions against E003 (long double, log, checkpoint). N006 is the corresponding synthetic reference
-- `evaluate_predictions.ipynb`: compare chromosome 20 predictions with UCSC annotations. Use the E002 BED file (double, log, checkpoint) as the prediction input, or generate the expected file with the command below.
+- `evaluate_predictions.ipynb`: compare chromosome 20 predictions with UCSC annotations. Use the E002 BED file (double, log, checkpoint) as the prediction input, or generate the expected file with the command below. If the python notebook throws an error, it is likely due to the file not being present. If that is the case, definitely run the command below. 
 ```
 ./build/cpg_viterbi data/empirical/chr20.txt double log checkpoint \
     data/empirical/chr12_hmm_counts.txt \
