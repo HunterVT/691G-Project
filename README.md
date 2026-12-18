@@ -156,7 +156,6 @@ done
 Decoding status is present in each log file. 
 ## Analysis
 Run the notebooks in order in the `scripts/` directory:
-Run the notebooks from the scripts/ directory:
 - `compare_empirical_predictions.ipynb`: compares BED predictions against E003 (long double, log, checkpoint). N006 is the corresponding synthetic reference
 - `evaluate_predictions.ipynb`: compare chromosome 20 predictions with UCSC annotations. Use the E002 BED file (double, log, checkpoint) as the prediction input, or generate the expected file with the command below.
 ```
