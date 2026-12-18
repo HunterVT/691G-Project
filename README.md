@@ -106,7 +106,7 @@ use the following bash command from the root directory:
 ```
 set -euo pipefail
 
-out="experiments/rerun_$(date +%Y%m%d_%H%M%S)"
+out="experiments"
 mkdir -p "$out/logs" "$out/predictions"
 
 run() {
