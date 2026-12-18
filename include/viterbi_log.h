@@ -12,7 +12,15 @@
 #include "hmm.h"
 #include "utility.h"
 #include "viterbi_general.h"
-
+/**
+ * Implementation of Viterbi's algorithm using log space
+ *
+ * @param hmm_log reference to the hmm being used in log space
+ * @param sequence nucleotide sequence to decode
+ *
+ * @return ViterbiResult<T> contains final maximum score, underflow metrics, optimal path, decoding success
+ *
+ */
 template <typename T>
 static ViterbiResult<T> viterbi_log(
     const HMM<T>& hmm_log,
@@ -64,10 +72,9 @@ static ViterbiResult<T> viterbi_log(
                 traceback_matrix[t][j] = best_predecessor;
             }
         }
-        const T row_max = *std::max_element(
-viterbi_matrix[t].begin(),
-viterbi_matrix[t].end()
-);
+
+        // Check for underflow
+        const T row_max = *std::max_element(viterbi_matrix[t].begin(),viterbi_matrix[t].end());
         if (!std::isfinite(row_max)) {
             if (!result.underflow_observations.first_all_zero_position.has_value()) {
                 result.underflow_observations.first_all_zero_position = t;
