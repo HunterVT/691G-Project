@@ -165,3 +165,4 @@ Run the notebooks from the scripts/ directory:
     chr20 data/empirical/chr20_predictions_log_double_checkpoint.bed
 ```
 - `plot_results_presentation.ipynb`: generate plots from the experiment data CSVs in data/experimental/
+- Note: `data_processing.ipynb` in the root directory is an old notebook for the midpoint report. It is no longer used for the final report figure generation.
