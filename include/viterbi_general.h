@@ -4,6 +4,8 @@
 #include <optional>
 #include <vector>
 
+// Structs used to record benchmarking metrics
+
 struct ObserveUnderflow {
     // First position containing a subnormal candidate score
     std::optional<std::size_t> first_subnormal_position{};
