@@ -69,8 +69,13 @@ More specifically: `python3 preprocess_fasta.py <path_to_input_fasta> <path_to_o
 ## Preparing Data
 ### Synthetic Sequences
 Running the script below will generate sequences of length 1,000, 10,000, 100,000, 1,000,000, and 10,000,000 base pairs using 
-random state 691.
-``` 
+random state 691. Create a Python environment if you have not already, and install dependencies: 
+python3 -m venv .venv
+source .venv/bin/activate
+```
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install numpy pandas matplotlib jupyter
 python3 scripts/generate_synthetic_sequences.py
 ```
 
@@ -86,7 +91,7 @@ mkdir -p data/empirical
 )
 python3 scripts/preprocess_fasta.py data/empirical/chr20.fa.gz data/empirical/chr20.txt```
 ```
-To regenerate empirical HMM counts, set up a Python environment: 
+To regenerate empirical HMM counts, set up a Python environment (if you have not already) and navigate to the scripts directory to run Jupyter notebook: 
 ``` 
 python3 -m venv .venv
 source .venv/bin/activate
