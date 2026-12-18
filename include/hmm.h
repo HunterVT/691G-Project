@@ -8,6 +8,7 @@
 #include <limits>
 #include <iostream>
 
+// Struct defining the structure of our HMMs
 template <typename T>
 struct HMM {
     // Initial state probabilities
@@ -20,7 +21,11 @@ struct HMM {
     // Emission probability matrix
     std::array<std::array<T, 4>, 8> emission_matrix{};
 };
-
+/**
+ * Constructs a synthetic HMM with hardcoded values
+ *
+ * @retuns HMM object
+ */
 template <typename T>
 static HMM<T> construct_synthetic_hmm() {
     HMM<T> hmm{};
@@ -93,7 +98,11 @@ static HMM<T> construct_synthetic_hmm() {
     }
     return hmm;
 }
-
+/**
+ * Validates HMM object and that values are valid probabilities and finite
+ *
+ * @retuns boolean indicating valid or invalid HMM
+ */
 template <typename T>
 static bool validate_hmm(const HMM<T>& hmm) {
     // Verify that our transition matrix is sound
@@ -149,7 +158,12 @@ static bool validate_hmm(const HMM<T>& hmm) {
 
     return true;
 }
-
+/**
+ * Converts an HMM to log-space
+ *
+ * @param hmm reference to HMM being converted
+ * @retuns HMM object
+ */
 template <typename T>
 static HMM<T> convert_to_log(const HMM<T>& hmm) {
     HMM<T> hmm_log{};
