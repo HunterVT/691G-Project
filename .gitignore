@@ -2,3 +2,9 @@ cmake-build-debug
 build/
 .venv/
 .idea
+
+data/empirical
+data/experimental
+experiments/
+figures/
+

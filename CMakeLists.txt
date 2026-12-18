@@ -14,4 +14,9 @@ add_executable(cpg_viterbi
         include/viterbi_rolling_row.h
         include/execution.h
         include/viterbi_recurrence.h
-        include/viterbi_checkpoint.h)
+        include/viterbi_checkpoint.h
+        include/construct_empirical_hmm.h
+        include/segment_sequences.h
+        include/segment_decoding.h
+        include/run_viterbi.h
+        include/export_prediction.h)
