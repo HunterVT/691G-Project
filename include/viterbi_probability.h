@@ -12,6 +12,16 @@
 #include "utility.h"
 #include "viterbi_general.h"
 
+/**
+ * Implementation of Viterbi's algorithm using probability space
+ * For studying numerical underflow
+ *
+ * @param hmm reference to the hmm being used
+ * @param sequence nucleotide sequence to decode
+ *
+ * @return ViterbiResult<T> contains final maximum score, underflow metrics, optimal path, decoding success
+ *
+ */
 template <typename T>
 static ViterbiResult<T> viterbi(
     const HMM<T>& hmm,
@@ -31,6 +41,7 @@ static ViterbiResult<T> viterbi(
     if (first_nucleotide_idx == -1) {
         return result;
     }
+    // Initial row
     for (int j = 0; j < 8; ++j) {
         viterbi_matrix[0][j] = hmm.initial_state_probabilities[j] * hmm.emission_matrix[j][first_nucleotide_idx];
     }
@@ -46,6 +57,7 @@ static ViterbiResult<T> viterbi(
             T max_score = 0.0;
             int best_predecessor = -1;
 
+            // Process nucleotide
             for (int i = 0; i < 8; ++i) {
                 const T previous_score = viterbi_matrix[t-1][i];
                 const T transition_probability = hmm.transition_matrix[i][j];
@@ -74,6 +86,7 @@ static ViterbiResult<T> viterbi(
                     }
                 }
 
+                // Update candidate score
                 if (candidate_score > max_score) {
                     max_score = candidate_score;
                     best_predecessor = i;
@@ -85,10 +98,10 @@ static ViterbiResult<T> viterbi(
                 traceback_matrix[t][j] = best_predecessor;
             }
         }
-        const T row_max = *std::max_element(
-viterbi_matrix[t].begin(),
-viterbi_matrix[t].end()
+        // Check max element
+        const T row_max = *std::max_element(viterbi_matrix[t].begin(),viterbi_matrix[t].end()
 );
+        // Record first all-zero row for matrix
         if (row_max == 0) {
             if (!result.underflow_observations.first_all_zero_position.has_value()) {
                 result.underflow_observations.first_all_zero_position = t;
