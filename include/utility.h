@@ -10,7 +10,7 @@
 #include <array>
 
 #include "viterbi_general.h"
-
+// Reads a sequence from a txt file
 static std::string read_sequence(const std::string &filepath) {
     // Open the file
     std::ifstream file(filepath);
@@ -30,7 +30,7 @@ static std::string read_sequence(const std::string &filepath) {
     // Return the sequence
     return sequence;
 }
-
+// Helper method for converting nucleotide to an index
 static int nucleotide_to_idx(const char nucleotide) {
     switch (nucleotide) {
         case 'A':
@@ -46,7 +46,16 @@ static int nucleotide_to_idx(const char nucleotide) {
     }
 }
 
-// Helper function to print Viterbi run results
+/**
+ * @brief Helper function to print Viterbi run results
+ *
+ * Displays results of a Viterbi decoding run
+ *
+ * @param sequence nucleotide sequence
+ * @param result ViterbiResult object containing numerical stability metrics
+ * @param algorithm calculation type used: probability space, log, or JIT scaling
+ * @param print_full_results full results printing of island states
+ */
 template<typename T>
 static void print_viterbi_results(
     const std::string &sequence,
@@ -99,13 +108,13 @@ static void print_viterbi_results(
                 << std::scientific
                 << result.final_score << '\n';
     }
-
+    // Log space
     if (algorithm == "log") {
         std::cout << "Final log-probability: "
                 << std::scientific
                 << result.final_score << '\n';
     }
-
+    // JIT scaling
     if (algorithm == "scaled") {
         std::cout << "Final Scaled Score: "
                 << std::scientific
@@ -121,6 +130,12 @@ static void print_viterbi_results(
 }
 
 // Helper function to print underflow occurrences
+/**
+ * Helper function to print underflow occurrences
+ *
+ * @param observations reference to object containing numerical observations
+ * @param algorithm calculation type used: probability space, log, or JIT scaling
+ */
 static void print_underflow_report(
     const ObserveUnderflow &observations,
     const std::string &algorithm
@@ -166,6 +181,7 @@ static void print_underflow_report(
         std::cout << '\n';
     }
 }
+
 
 
 #endif //INC_691G_PROJECT_UTILITY_H
