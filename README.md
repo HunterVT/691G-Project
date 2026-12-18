@@ -87,7 +87,7 @@ mkdir -p data/empirical
     wget -c https://hgdownload.soe.ucsc.edu/goldenPath/hg38/chromosomes/chr20.fa.gz
     wget -c https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/cpgIslandExt.txt.gz
 )
-python3 scripts/preprocess_fasta.py data/empirical/chr20.fa.gz data/empirical/chr20.txt```
+python3 scripts/preprocess_fasta.py data/empirical/chr20.fa.gz data/empirical/chr20.txt
 ```
 To regenerate empirical HMM counts, set up a Python environment (if you have not already) and navigate to the scripts directory to run Jupyter notebook: 
 ``` 
