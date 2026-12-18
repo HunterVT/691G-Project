@@ -14,7 +14,17 @@
 #include "utility.h"
 #include "viterbi_general.h"
 #include "viterbi_recurrence.h"
-
+/**
+ * Implementation of Viterbi's algorithm using rolling rows
+ * Only storing the previous row of the Viterbi matrix for computation
+ *
+ * @param hmm reference to the hmm being used
+ * @param sequence nucleotide sequence to decode
+ * @param algorithm calculation type used: probability space, log, or JIT scaling
+ *
+ * @return ViterbiResult<T> contains final maximum score, underflow metrics, optimal path, decoding success
+ *
+ */
 template <typename T>
 static ViterbiResult<T> viterbi_rolling_row(
     const HMM<T>& hmm,
@@ -53,14 +63,13 @@ static ViterbiResult<T> viterbi_rolling_row(
         }
     }
 
-
-
     // Recursion
     for (std::size_t t = 1; t < sequence.size(); ++t) {
         const int curr_nucleotide_idx = nucleotide_to_idx(sequence[t]);
         if (curr_nucleotide_idx == -1) {
             return result;
         }
+        // Calls compute_next_row from viterbi_recurrence
         compute_next_row(
         hmm,
         previous_row,
@@ -72,12 +81,11 @@ static ViterbiResult<T> viterbi_rolling_row(
         algorithm,
         accumulated_log_scale
     );
-
+        // Current becomes previous for next iteration
         std::swap(previous_row, current_row);
     }
     // Termination
     for (int j = 0; j < 8; ++j) {
-        // const T candidate_score = viterbi_matrix.back()[j];
         const T candidate_score = previous_row[j];
 
         if (candidate_score > result.final_score) {
@@ -88,12 +96,14 @@ static ViterbiResult<T> viterbi_rolling_row(
         }
     }
 
+    // Check for underflow
     if (result.final_state < 0 || result.final_state > 7 || !std::isfinite(result.final_score)) {
         std::cerr << "No valid final state found. "
                   << "Possible numerical underflow.\n";
         return result;
     }
 
+    // Scaled accumulated log probs
     if (algorithm == "scaled") {
         result.reconstructed_log_probability =
             std::log(static_cast<long double>(result.final_score))
