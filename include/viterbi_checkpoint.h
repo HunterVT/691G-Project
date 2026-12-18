@@ -15,6 +15,16 @@
 #include "viterbi_general.h"
 #include "viterbi_recurrence.h"
 
+/**
+ * Implementation of Viterbi's algorithm using checkpointing
+ *
+ * @param hmm reference to the hmm being used in log space
+ * @param sequence nucleotide sequence to decode
+ * @param algorithm calculation type used: probability space, log, or JIT scaling
+ *
+ * @return ViterbiResult<T> contains final maximum score, underflow metrics, optimal path, decoding success
+ *
+ */
 template <typename T>
 static ViterbiResult<T> viterbi_checkpoint(
     const HMM<T>& hmm,
@@ -28,7 +38,6 @@ static ViterbiResult<T> viterbi_checkpoint(
     long double accumulated_log_scale = 0.0L;
 
     // Initialization
-    //std::vector<std::array<T, 8>> viterbi_matrix(sequence.size());
     std::array<T, 8> previous_row;
     std::array<T, 8> current_row;
     if (sequence.empty()) {
@@ -66,6 +75,7 @@ static ViterbiResult<T> viterbi_checkpoint(
         if (curr_nucleotide_idx == -1) {
             return result;
         }
+        // Calls compute_next_row from the viterbi_recurrence header
         compute_next_row(
         hmm,
         previous_row,
@@ -98,6 +108,7 @@ static ViterbiResult<T> viterbi_checkpoint(
         }
     }
 
+    // Check for underflow
     if (result.final_state < 0 || result.final_state > 7 || !std::isfinite(result.final_score)) {
         std::cerr << "No valid final state found. "
                   << "Possible numerical underflow.\n";
@@ -135,6 +146,7 @@ static ViterbiResult<T> viterbi_checkpoint(
         ViterbiResult<T> recomputation_result{};
         long double recomputation_log_scale = 0.0L;
 
+        // Recompute Viterbi matrix block
         for (std::size_t t = block_start + 1; t <= block_end; ++t) {
             const int curr_nucleotide_idx = nucleotide_to_idx(sequence[t]);
             compute_next_row(
@@ -165,7 +177,6 @@ static ViterbiResult<T> viterbi_checkpoint(
         // Move to previous block
         block_end = block_start;
     }
-
 
     result.success = true;
     return result;
