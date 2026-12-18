@@ -99,7 +99,7 @@ Run the `measure_hmm_params.ipynb` notebook to train the empirical HMM. It reads
 Execution time is measured internally using the C++ `chrono` library with `steady_clock` and is reported in milliseconds.
 Peak memory usage is measured using GNU time. The peak memory is reported as the `Maximum Resident Set Set Size (kbytes)` in the terminal output. 
 To reproduce all benchmarks performed for this project, 
-use the following bash command: 
+use the following bash command from the root directory: 
 ```
 set -euo pipefail
 
