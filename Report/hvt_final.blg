@@ -1,0 +1,15 @@
+[0] Config.pm:328> INFO - This is Biber 2.21
+[0] Config.pm:331> INFO - Logfile is 'hvt_final.blg'
+[30] biber:342> INFO - === Fri Dec 18, 2026, 00:51:52
+[38] Biber.pm:421> INFO - Reading 'hvt_final.bcf'
+[69] Biber.pm:1002> INFO - Found 14 citekeys in bib section 0
+[77] Biber.pm:4487> INFO - Processing section 0
+[81] Biber.pm:4678> INFO - Looking for bibtex file 'references.bib' for section 0
+[82] bibtex.pm:1713> INFO - LaTeX decoding ...
+[87] bibtex.pm:1519> INFO - Found BibTeX data source 'references.bib'
+[141] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[141] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[141] Biber.pm:4307> INFO - Sorting list 'nty/global//global/global/global' of type 'entry' with template 'nty' and locale 'en-US'
+[141] Biber.pm:4313> INFO - No sort tailoring available for locale 'en-US'
+[151] bbl.pm:676> INFO - Writing 'hvt_final.bbl' with encoding 'UTF-8'
+[155] bbl.pm:779> INFO - Output to hvt_final.bbl
