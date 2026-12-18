@@ -168,3 +168,6 @@ Run the notebooks in order in the `scripts/` directory:
 ```
 - `plot_results_presentation.ipynb`: generate plots from the experiment data CSVs in data/experimental/
 - Note: `data_processing.ipynb` in the root directory is an old notebook for the midpoint report. It is no longer used for the final report figure generation.
+
+Note: for the third notebook above, the results from the benchmark logs were manually aggregated into Google Sheets and exported as CSV files. 
+The original experimental results are included in `data/experimental/`. To reproduce the figures presented in the report, run all cells in `scripts/plot_results_presentation.ipynb`.
