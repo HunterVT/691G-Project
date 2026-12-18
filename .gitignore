@@ -1,10 +1,33 @@
 cmake-build-debug
 build/
+
+# Python environment and cache
 .venv/
-.idea
+__pycache__/
+.ipynb_checkpoints/
+
+# IDE configuration
+.idea/
+.vscode/
 
 data/empirical
 data/experimental
-experiments/
-figures/
+experiments/inputs
 
+# Large empirical datasets
+data/empirical/*.fa
+data/empirical/*.fa.gz
+data/empirical/chr*.txt
+!data/empirical/*_hmm_counts.txt
+data/empirical/*.gz
+
+# Generated synthetic sequences
+experiments/inputs/
+
+# LaTeX build artifacts
+*.aux
+*.out
+*.toc
+*.bbl
+*.blg
+*.synctex.gz
